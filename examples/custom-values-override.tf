@@ -24,7 +24,7 @@ module "devzero_cluster" {
     },
     {
       name  = "tolerations[0].value"
-      value = "true"
+      value = "dedicated"
     },
     {
       name  = "tolerations[0].effect"

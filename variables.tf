@@ -29,7 +29,7 @@ variable "enable_operator" {
 
 variable "cloud_provider" {
   type        = string
-  description = "The cloud provider of the cluster. Supported values: aws, azure, gcp, oci, other, \"\". Empty string installs zxporter as other. For the operator only azure changes anything."
+  description = "The cloud provider of the cluster. Supported values: aws, azure, gcp, oci, other, \"\". \"\", oci and other install zxporter with that provider (\"\" as other) and the operator with no cloud credentials."
   default     = ""
 
   validation {
@@ -99,7 +99,7 @@ variable "operator_extra_values" {
 
 variable "zxporter_chart_version" {
   type        = string
-  description = "The Helm chart version for zxporter"
+  description = "The Helm chart version for zxporter. A pin before 0.0.99 names the MPA Service differently (zxporter-mpa, not devzero-zxporter-controller-manager-mpa), so set operator.zxporterAddr through operator_extra_values."
   default     = "0.3.3"
 }
 

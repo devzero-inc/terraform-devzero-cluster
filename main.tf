@@ -4,6 +4,12 @@ locals {
     rke2       = "/var/lib/rancher/rke2/agent/etc/containerd/config.toml"
     k3s        = "/var/lib/rancher/k3s/agent/etc/containerd/config.toml"
   }
+  operator_zxporter_addr = var.enable_zxporter ? [
+    {
+      name  = "operator.zxporterAddr"
+      value = "devzero-zxporter-controller-manager-mpa.${var.namespace}.svc.cluster.local:50051"
+    }
+  ] : []
   containerd_socket_path = {
     containerd = "/run/containerd/containerd.sock"
     rke2       = "/run/k3s/containerd/containerd.sock"
@@ -84,7 +90,7 @@ resource "helm_release" "devzero_operator" {
   set = concat([
     {
       name  = "cloud"
-      value = var.cloud_provider
+      value = contains(["aws", "azure", "gcp"], var.cloud_provider) ? var.cloud_provider : ""
     },
     {
       name  = "operator.clusterName"
@@ -92,15 +98,11 @@ resource "helm_release" "devzero_operator" {
     },
     {
       name  = "operator.noCloudCreds"
-      value = tostring(var.cloud_provider == "")
+      value = tostring(!contains(["aws", "azure", "gcp"], var.cloud_provider))
     },
     {
       name  = "operator.endpoint"
       value = var.endpoint
-    },
-    {
-      name  = "operator.zxporterAddr"
-      value = "devzero-zxporter-controller-manager-mpa.${var.namespace}.svc.cluster.local:50051"
     },
     {
       name  = "scheduler.enabled"
@@ -126,7 +128,7 @@ resource "helm_release" "devzero_operator" {
       name  = "agent.containerdSock"
       value = coalesce(var.containerd_socket_path, lookup(local.containerd_socket_path, var.runtime, "/run/containerd/containerd.sock"))
     },
-  ], var.operator_extra_values)
+  ], local.operator_zxporter_addr, var.operator_extra_values)
 
   set_sensitive = [
     {

@@ -19,10 +19,6 @@ module "devzero_cluster" {
     {
       name  = "operator.logLevel"
       value = "debug"
-    },
-    {
-      name  = "scheduler.replicas"
-      value = "2"
     }
   ]
 }
