@@ -11,11 +11,7 @@ module "devzero_cluster" {
   # Override any Helm value for zxporter
   zxporter_extra_values = [
     {
-      name  = "image.tag"
-      value = "v0.1.8" # Pin a specific image build; chart default is v<appVersion>
-    },
-    {
-      name  = "zxporter.nodeSelector.workload-type"
+      name  = "nodeSelector.workload-type"
       value = "monitoring"
     },
     {
@@ -38,10 +34,6 @@ module "devzero_cluster" {
 
   # Override any Helm value for operator
   operator_extra_values = [
-    {
-      name  = "image.tag"
-      value = "v0.1.61" # Pin a specific image build; chart default is v<appVersion>
-    },
     {
       name  = "operator.resources.requests.cpu"
       value = "100m"
