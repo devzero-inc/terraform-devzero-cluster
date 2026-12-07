@@ -6,8 +6,8 @@ locals {
   }
   containerd_socket_path = {
     containerd = "/run/containerd/containerd.sock"
-    rke2       = "/var/lib/rancher/rke2/agent/containerd/containerd.sock"
-    k3s        = "/var/lib/rancher/k3s/agent/containerd/containerd.sock"
+    rke2       = "/run/k3s/containerd/containerd.sock"
+    k3s        = "/run/k3s/containerd/containerd.sock"
   }
 }
 
@@ -43,7 +43,11 @@ resource "helm_release" "zxporter" {
     },
     {
       name  = "zxporter.k8sProvider"
-      value = var.cloud_provider
+      value = var.cloud_provider == "" ? "other" : var.cloud_provider
+    },
+    {
+      name  = "global.k8sProvider"
+      value = var.cloud_provider == "" ? "other" : var.cloud_provider
     },
     {
       name  = "monitoring.prometheus.enabled"
@@ -93,6 +97,10 @@ resource "helm_release" "devzero_operator" {
     {
       name  = "operator.endpoint"
       value = var.endpoint
+    },
+    {
+      name  = "operator.zxporterAddr"
+      value = "devzero-zxporter-controller-manager-mpa.${var.namespace}.svc.cluster.local:50051"
     },
     {
       name  = "scheduler.enabled"

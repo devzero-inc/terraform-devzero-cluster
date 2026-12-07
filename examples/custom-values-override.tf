@@ -19,10 +19,6 @@ module "devzero_cluster" {
       value = "monitoring"
     },
     {
-      name  = "monitoring.prometheus.serviceMonitor.labels.team"
-      value = "platform"
-    },
-    {
       name  = "tolerations[0].key"
       value = "monitoring"
     },
@@ -47,20 +43,12 @@ module "devzero_cluster" {
       value = "v0.1.61" # Pin a specific image build; chart default is v<appVersion>
     },
     {
-      name  = "scheduler.resources.requests.cpu"
+      name  = "operator.resources.requests.cpu"
       value = "100m"
     },
     {
-      name  = "scheduler.resources.requests.memory"
+      name  = "operator.resources.requests.memory"
       value = "128Mi"
-    },
-    {
-      name  = "agent.daemonset.updateStrategy.type"
-      value = "RollingUpdate"
-    },
-    {
-      name  = "agent.daemonset.updateStrategy.rollingUpdate.maxUnavailable"
-      value = "1"
     }
   ]
 }
