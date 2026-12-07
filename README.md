@@ -21,7 +21,7 @@ The zxporter 0.3.3 and dakr-operator 0.5.5 charts both need Kubernetes 1.31 or l
 - the old operator's `nodegrouprecommendations` CRD is removed;
 - the operator runs on host networking, one pod per node.
 
-To stay on the old charts, set `zxporter_chart_version = "0.0.59"` and `operator_chart_version = "0.1.49"`.
+To stay on the old charts, set `zxporter_chart_version = "0.0.59"` and `operator_chart_version = "0.1.49"`. zxporter 0.0.59 names its MPA Service `zxporter-mpa`, so also pass `{ name = "operator.zxporterAddr", value = "zxporter-mpa.<namespace>.svc.cluster.local:50051" }` in `operator_extra_values`.
 
 ```hcl
 terraform {
@@ -119,7 +119,7 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_cloud_provider"></a> [cloud\_provider](#input\_cloud\_provider) | The cloud provider of the cluster. Supported values: aws, azure, gcp, oci, other, "". "", oci and other install zxporter with that provider ("" as other) and the operator with no cloud credentials. | `string` | `""` | no |
+| <a name="input_cloud_provider"></a> [cloud\_provider](#input\_cloud\_provider) | The cloud provider of the cluster. Supported values: aws, azure, gcp, oci, other, "". "" installs zxporter as other. For the operator chart 0.5.x only azure changes anything; charts before 0.5.0 run without cloud credentials for "", oci and other. | `string` | `""` | no |
 | <a name="input_cluster_name"></a> [cluster\_name](#input\_cluster\_name) | The name of the cluster | `string` | n/a | yes |
 | <a name="input_containerd_config_path"></a> [containerd\_config\_path](#input\_containerd\_config\_path) | The path to the containerd config | `string` | `null` | no |
 | <a name="input_containerd_socket_path"></a> [containerd\_socket\_path](#input\_containerd\_socket\_path) | The path to the containerd socket | `string` | `null` | no |

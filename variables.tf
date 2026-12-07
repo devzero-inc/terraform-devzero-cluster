@@ -29,7 +29,7 @@ variable "enable_operator" {
 
 variable "cloud_provider" {
   type        = string
-  description = "The cloud provider of the cluster. Supported values: aws, azure, gcp, oci, other, \"\". \"\", oci and other install zxporter with that provider (\"\" as other) and the operator with no cloud credentials."
+  description = "The cloud provider of the cluster. Supported values: aws, azure, gcp, oci, other, \"\". \"\" installs zxporter as other. For the operator chart 0.5.x only azure changes anything; charts before 0.5.0 run without cloud credentials for \"\", oci and other."
   default     = ""
 
   validation {
