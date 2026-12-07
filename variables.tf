@@ -29,24 +29,24 @@ variable "enable_operator" {
 
 variable "cloud_provider" {
   type        = string
-  description = "The cloud provider of the cluster. Supported values: aws, azure, gcp, \"\". Empty string will be treated as no cloud credentials are required."
+  description = "The cloud provider of the cluster. Supported values: aws, azure, gcp, oci, other, \"\". \"\" installs zxporter as other. For the operator chart 0.5.x only azure changes anything; charts before 0.5.0 run without cloud credentials for \"\", oci and other."
   default     = ""
 
   validation {
-    condition     = contains(["aws", "azure", "gcp", ""], var.cloud_provider)
-    error_message = "cloud_provider must be one of: aws, azure, gcp, or empty string (\"\")."
+    condition     = contains(["aws", "azure", "gcp", "oci", "other", ""], var.cloud_provider)
+    error_message = "cloud_provider must be one of: aws, azure, gcp, oci, other, or empty string (\"\")."
   }
 }
 
 variable "provision_prometheus" {
   type        = bool
-  description = "Whether to provision prometheus"
+  description = "Whether to provision prometheus. Only zxporter charts before 0.0.99 read it."
   default     = true
 }
 
 variable "enable_scheduler" {
   type        = bool
-  description = "Whether to enable the scheduler"
+  description = "Whether to enable the scheduler. No chart version reads it; the DevZero scheduler is `operator.customScheduler`, set through `operator_extra_values`."
   default     = true
 }
 
@@ -99,14 +99,14 @@ variable "operator_extra_values" {
 
 variable "zxporter_chart_version" {
   type        = string
-  description = "The Helm chart version for zxporter"
-  default     = "0.0.59"
+  description = "The Helm chart version for zxporter. A pin before 0.0.99 names the MPA Service differently (zxporter-mpa, not devzero-zxporter-controller-manager-mpa), so set operator.zxporterAddr through operator_extra_values."
+  default     = "0.3.3"
 }
 
 variable "operator_chart_version" {
   type        = string
   description = "The Helm chart version for devzero-operator"
-  default     = "0.1.49"
+  default     = "0.5.5"
 }
 
 variable "namespace" {

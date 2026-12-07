@@ -12,7 +12,6 @@ module "devzero_cluster" {
   # Configure all features
   enable_scheduler            = true
   enable_live_migration_agent = false
-  provision_prometheus        = true
   runtime                     = "containerd"
 
   # Custom configurations for both components
